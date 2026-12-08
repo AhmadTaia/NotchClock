@@ -329,3 +329,6 @@ header #c-battery { margin-left: auto; margin-right: 12px; animation: none; }
 #notch::after { right: -8px; background: radial-gradient(circle at 100% 100%, transparent 7.5px, var(--island) 8px); }
 #c-connect-img img, #c-connect-img svg { height: 18px; }
 .c-connect-txt { font-size: 11px; }
+
+/* Resting time: normal-proportioned Segoe UI, big enough to read at a glance */
+#c-time { font-family: "Segoe UI Variable Display", "Segoe UI", sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 0; }

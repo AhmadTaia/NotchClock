@@ -3,9 +3,9 @@
   'use strict';
 
   // Collapsed: a small notch hanging from the top edge, short enough not to cover browser tabs.
-  const COLLAPSED_HEIGHT = 20;
+  const COLLAPSED_HEIGHT = 22;
   const COLLAPSED_MIN_WIDTH = 32;
-  const COLLAPSED_RADIUS = 10;
+  const COLLAPSED_RADIUS = 11;
   const COLLAPSED_PADDING = 14; // horizontal breathing room when it grows for media / timers
   const OPEN_DELAY_MS = 150; // brushing past on the way to a browser tab shouldn't open it
   const EXPANDED_WIDTH = 360;
