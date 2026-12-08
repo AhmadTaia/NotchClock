@@ -3,10 +3,11 @@
   'use strict';
 
   // Collapsed: a small notch hanging from the top edge, short enough not to cover browser tabs.
-  const COLLAPSED_HEIGHT = 26;
-  const COLLAPSED_MIN_WIDTH = 38;
-  const COLLAPSED_RADIUS = 13;
-  const COLLAPSED_PADDING = 18; // horizontal breathing room when it grows for media / timers
+  const COLLAPSED_HEIGHT = 20;
+  const COLLAPSED_MIN_WIDTH = 32;
+  const COLLAPSED_RADIUS = 10;
+  const COLLAPSED_PADDING = 14; // horizontal breathing room when it grows for media / timers
+  const OPEN_DELAY_MS = 150; // brushing past on the way to a browser tab shouldn't open it
   const EXPANDED_WIDTH = 360;
   const EXPANDED_RADIUS = 26;
   const MAX_HEIGHT = 540;
@@ -57,6 +58,7 @@
   let frameId = 0;
   let lastFrame = 0;
   let collapseTimer = 0;
+  let openTimer = 0;
   let media = { has: false };
   let mediaReceivedAt = 0;
 
@@ -130,11 +132,13 @@
     clearTimeout(collapseTimer);
     window.notch.setInteractive(true);
     window.NotchTimer.dismissAlarm();
-    expand();
+    clearTimeout(openTimer);
+    openTimer = setTimeout(() => { if (hovering) expand(); }, OPEN_DELAY_MS);
   });
 
   island.addEventListener('mouseleave', () => {
     hovering = false;
+    clearTimeout(openTimer);
     // Let clicks fall through to apps underneath right away.
     window.notch.setInteractive(false);
     clearTimeout(collapseTimer);
@@ -404,7 +408,7 @@
 
   // ---- "Connected" animation for earbuds / headphones --------------------------------------
 
-  const TOAST_HEIGHT = 34;
+  const TOAST_HEIGHT = 28;
   const CONNECT_TOAST_MS = 3200;
   // Built-in drawings for known models, used when no personal photo is present (e.g. for friends
   // installing from GitHub). Unknown models fall back to the generic headphone icon.
